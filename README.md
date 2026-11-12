@@ -15,8 +15,6 @@ It returns class names and CSS variables as an object based on the provided opti
 
 ```bash
 npm install @fringeworks/style-scroll
-# or
-pnpm add @fringeworks/style-scroll
 ```
 
 ## Usage
@@ -285,24 +283,27 @@ Only the child options you specify are applied to the children. Their specificit
 
 ### Types
 
-| Type                    | Description                                                                 |
-| ----------------------- | --------------------------------------------------------------------------- |
-| `ScrollStyle`           | Return value of the functions, with `className` and `style` (CSS variables) |
-| `CreateScrollStyle<O>`  | Type of a function that takes options `O` and returns `ScrollStyle`         |
-| `ScrollbarOptions`      | Options for `scrollbar`                                                     |
-| `ScrollbarAxisOptions`  | Options for `x` / `y` of `scrollbar`                                        |
-| `ThumbState`            | Thumb states (`'hover' \| 'active'`)                                        |
-| `TrackState`            | Track states (`'hover'`)                                                    |
-| `ThumbRadius`           | Thumb corner radius (`number \| 'full' \| 'none'`)                          |
-| `ScrollbarFallbackSize` | Scrollbar width for non-WebKit browsers (`'auto' \| 'thin' \| 'none'`)      |
-| `ScrollSnapOptions`     | Options for `scrollSnap`                                                    |
-| `ScrollSnapAxisOptions` | Options for `x` / `y` of `scrollSnap`                                       |
-| `ScrollSnapItemOptions` | Options of `scrollSnap` applied to the children                             |
-| `SnapAxis`              | Snap axis (`'x' \| 'y' \| 'both' \| 'none'`)                                |
-| `SnapStrictness`        | Snap strictness (`'mandatory' \| 'proximity'`)                              |
-| `SnapAlign`             | Snap alignment (`'start' \| 'center' \| 'end' \| 'none'`)                   |
-| `SnapStop`              | Whether snap positions can be passed (`'normal' \| 'always'`)               |
-| `SnapBehavior`          | Scroll behavior (`'auto' \| 'smooth' \| 'instant'`)                         |
+| Type                     | Description                                                                                                                                                         |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ScrollStyle`            | Return value of the functions, with `className` and `style` (CSS variables)                                                                                         |
+| `CreateScrollStyle<O>`   | Type of a function that takes options `O` and returns `ScrollStyle`                                                                                                 |
+| `CSSCustomProperties`    | An object of CSS variables (keys start with `--`, values are `string \| undefined`). The type of `style` in the return value (a type of `@fringeworks/style-utils`) |
+| `StyleState<T, S>`       | A style whose value can be specified per state (`T` or `StyleStateRecord<T, S>`; a type of `@fringeworks/style-utils`)                                              |
+| `StyleStateRecord<T, S>` | An object of values per state, `{ base?, [state]? }` (a type of `@fringeworks/style-utils`)                                                                         |
+| `ScrollbarOptions`       | Options for `scrollbar`                                                                                                                                             |
+| `ScrollbarAxisOptions`   | Options for `x` / `y` of `scrollbar`                                                                                                                                |
+| `ThumbState`             | Thumb states (`'hover' \| 'active'`)                                                                                                                                |
+| `TrackState`             | Track states (`'hover'`)                                                                                                                                            |
+| `ThumbRadius`            | Thumb corner radius (`number \| 'full' \| 'none'`)                                                                                                                  |
+| `ScrollbarFallbackSize`  | Scrollbar width for non-WebKit browsers (`'auto' \| 'thin' \| 'none'`)                                                                                              |
+| `ScrollSnapOptions`      | Options for `scrollSnap`                                                                                                                                            |
+| `ScrollSnapAxisOptions`  | Options for `x` / `y` of `scrollSnap`                                                                                                                               |
+| `ScrollSnapItemOptions`  | Options of `scrollSnap` applied to the children                                                                                                                     |
+| `SnapAxis`               | Snap axis (`'x' \| 'y' \| 'both' \| 'none'`)                                                                                                                        |
+| `SnapStrictness`         | Snap strictness (`'mandatory' \| 'proximity'`)                                                                                                                      |
+| `SnapAlign`              | Snap alignment (`'start' \| 'center' \| 'end' \| 'none'`)                                                                                                           |
+| `SnapStop`               | Whether snap positions can be passed (`'normal' \| 'always'`)                                                                                                       |
+| `SnapBehavior`           | Scroll behavior (`'auto' \| 'smooth' \| 'instant'`)                                                                                                                 |
 
 `StyleState<T, S>` is a type from `@fringeworks/style-utils` that accepts either a plain value `T` or per-state values `{ base?: T; [state in S]?: T }`.
 

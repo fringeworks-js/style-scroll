@@ -15,8 +15,6 @@
 
 ```bash
 npm install @fringeworks/style-scroll
-# または
-pnpm add @fringeworks/style-scroll
 ```
 
 ## 使い方
@@ -285,24 +283,27 @@ scrollSnap({ axis: 'y', align: 'start', y: { padding: 80 } });
 
 ### 型
 
-| 型                      | 説明                                                                       |
-| ----------------------- | -------------------------------------------------------------------------- |
-| `ScrollStyle`           | 各関数の戻り値。`className` と `style`（CSS変数）を持つ                    |
-| `CreateScrollStyle<O>`  | オプション `O` を受け取り `ScrollStyle` を返す関数の型                     |
-| `ScrollbarOptions`      | `scrollbar` のオプション                                                   |
-| `ScrollbarAxisOptions`  | `scrollbar` の `x`・`y` に指定できるオプション                             |
-| `ThumbState`            | ハンドルのステート（`'hover' \| 'active'`）                                |
-| `TrackState`            | トラックのステート（`'hover'`）                                            |
-| `ThumbRadius`           | ハンドルの角丸（`number \| 'full' \| 'none'`）                             |
-| `ScrollbarFallbackSize` | 非WebKitブラウザー向けのスクロールバーの幅（`'auto' \| 'thin' \| 'none'`） |
-| `ScrollSnapOptions`     | `scrollSnap` のオプション                                                  |
-| `ScrollSnapAxisOptions` | `scrollSnap` の `x`・`y` に指定できるオプション                            |
-| `ScrollSnapItemOptions` | `scrollSnap` の子要素に適用するオプション                                  |
-| `SnapAxis`              | スナップする軸（`'x' \| 'y' \| 'both' \| 'none'`）                         |
-| `SnapStrictness`        | スナップの厳密さ（`'mandatory' \| 'proximity'`）                           |
-| `SnapAlign`             | スナップ位置の揃え（`'start' \| 'center' \| 'end' \| 'none'`）             |
-| `SnapStop`              | スナップ位置の通過（`'normal' \| 'always'`）                               |
-| `SnapBehavior`          | スクロールの動作（`'auto' \| 'smooth' \| 'instant'`）                      |
+| 型                       | 説明                                                                                                                                 |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `ScrollStyle`            | 各関数の戻り値。`className` と `style`（CSS変数）を持つ                                                                              |
+| `CreateScrollStyle<O>`   | オプション `O` を受け取り `ScrollStyle` を返す関数の型                                                                               |
+| `CSSCustomProperties`    | CSS 変数のオブジェクト（キーが `--` で始まり、値が `string \| undefined`）。戻り値の `style` の型（`@fringeworks/style-utils` の型） |
+| `StyleState<T, S>`       | 状態ごとに値を指定できるスタイル（`T` か `StyleStateRecord<T, S>`。`@fringeworks/style-utils` の型）                                 |
+| `StyleStateRecord<T, S>` | 状態ごとの値のオブジェクト `{ base?, [状態]? }`（`@fringeworks/style-utils` の型）                                                   |
+| `ScrollbarOptions`       | `scrollbar` のオプション                                                                                                             |
+| `ScrollbarAxisOptions`   | `scrollbar` の `x`・`y` に指定できるオプション                                                                                       |
+| `ThumbState`             | ハンドルのステート（`'hover' \| 'active'`）                                                                                          |
+| `TrackState`             | トラックのステート（`'hover'`）                                                                                                      |
+| `ThumbRadius`            | ハンドルの角丸（`number \| 'full' \| 'none'`）                                                                                       |
+| `ScrollbarFallbackSize`  | 非WebKitブラウザー向けのスクロールバーの幅（`'auto' \| 'thin' \| 'none'`）                                                           |
+| `ScrollSnapOptions`      | `scrollSnap` のオプション                                                                                                            |
+| `ScrollSnapAxisOptions`  | `scrollSnap` の `x`・`y` に指定できるオプション                                                                                      |
+| `ScrollSnapItemOptions`  | `scrollSnap` の子要素に適用するオプション                                                                                            |
+| `SnapAxis`               | スナップする軸（`'x' \| 'y' \| 'both' \| 'none'`）                                                                                   |
+| `SnapStrictness`         | スナップの厳密さ（`'mandatory' \| 'proximity'`）                                                                                     |
+| `SnapAlign`              | スナップ位置の揃え（`'start' \| 'center' \| 'end' \| 'none'`）                                                                       |
+| `SnapStop`               | スナップ位置の通過（`'normal' \| 'always'`）                                                                                         |
+| `SnapBehavior`           | スクロールの動作（`'auto' \| 'smooth' \| 'instant'`）                                                                                |
 
 `StyleState<T, S>` は `@fringeworks/style-utils` の型で、単純な値 `T` か、ステートごとの値 `{ base?: T; [state in S]?: T }` を受け付けます。
 

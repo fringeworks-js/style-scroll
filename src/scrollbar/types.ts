@@ -125,3 +125,7 @@ export type ThumbRadius = number | 'full' | 'none';
  * 非WebKitブラウザー向けのスクロールバーの幅
  */
 export type ScrollbarFallbackSize = 'auto' | 'thin' | 'none';
+
+// 状態ごとに値を指定できるスタイルの型（`thumbColor` などのオプション）と、状態ごとの値のオブジェクトの型。
+// 利用者が `@fringeworks/style-utils` を入れずに使えるよう、ここから export する
+export type { StyleState, StyleStateRecord } from '@fringeworks/style-utils';
